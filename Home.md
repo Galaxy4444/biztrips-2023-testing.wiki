@@ -1,9 +1,8 @@
-# Dokumentation der Pipelines
-## CI Pipeline
+# Deploy Pipeline
 ## Trigger:
 - **Push**: Die Pipeline wird ausgelöst, wenn Änderungen in den `main`-Branch gepusht werden.
 
-## Jobs:
+## Job:
 - **build**: Ein Job, der auf einem Ubuntu-Host (`ubuntu-latest`) ausgeführt wird.
 
 ## Schritte (Steps):
@@ -27,13 +26,9 @@
 - **Befehl**: `docker push lgleeson123/biztrips-2023-testing`
 - **Beschreibung**: Nachdem das Docker-Image erfolgreich gebaut und das Login bei Docker Hub durchgeführt wurde, wird das Image `lgleeson123/biztrips-2023-testing` auf Docker Hub hochgeladen. Dadurch wird das Image im Docker Hub für die weitere Nutzung verfügbar.
 
-## Netlify-deploy Pipeline
-
-## Trigger:
-- **Workflow Run**: Diese Pipeline wird ausgelöst, wenn der Workflow `CI` erfolgreich abgeschlossen wurde. Der Workflow-Trigger ist auf `completed` gesetzt, was bedeutet, dass er nur ausgeführt wird, nachdem der CI-Prozess abgeschlossen ist.
-
 ## Jobs:
 - **deploy**: Ein Job, der auf einem Ubuntu-Host (`ubuntu-latest`) ausgeführt wird.
+- **deploy**: Build Stage muss fertig sein um augeführt zu werden.
 
 ## Schritte (Steps):
 
