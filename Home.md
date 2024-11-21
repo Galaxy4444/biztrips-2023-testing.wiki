@@ -28,7 +28,6 @@
 - **Beschreibung**: Nachdem das Docker-Image erfolgreich gebaut und das Login bei Docker Hub durchgeführt wurde, wird das Image `lgleeson123/biztrips-2023-testing` auf Docker Hub hochgeladen. Dadurch wird das Image im Docker Hub für die weitere Nutzung verfügbar.
 
 ## Netlify-deploy Pipeline
-# Deploy to Netlify Pipeline Dokumentation
 
 ## Trigger:
 - **Workflow Run**: Diese Pipeline wird ausgelöst, wenn der Workflow `CI` erfolgreich abgeschlossen wurde. Der Workflow-Trigger ist auf `completed` gesetzt, was bedeutet, dass er nur ausgeführt wird, nachdem der CI-Prozess abgeschlossen ist.
