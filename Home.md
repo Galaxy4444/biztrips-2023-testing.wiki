@@ -61,22 +61,19 @@
   mkdir -p ./app/build
   docker cp $container_id:/app/build ./app/
   docker rm $container_id
-Beschreibung: Dieser Schritt erstellt einen Container aus dem heruntergeladenen Docker-Image, extrahiert die Build-Dateien der App aus dem Container und speichert sie im lokalen Verzeichnis ./app/build. Anschließend wird der Container entfernt.
+- **Beschreibung**: Dieser Schritt erstellt einen Container aus dem heruntergeladenen Docker-Image, extrahiert die Build-Dateien der App aus dem Container und speichert sie im lokalen Verzeichnis ./app/build. Anschließend wird der Container entfernt.
 ### 5. Installieren des Netlify CLI:
 - **Name**: `Install Netlify CLI`
 - **Befehl**: `npm install -g netlify-cli`
 - **Beschreibung**: In diesem Schritt wird das Netlify CLI (Command Line Interface) global auf dem Runner installiert, um die Bereitstellung auf Netlify zu ermöglichen.
-6. Deployment auf Netlify:
-Name: Deploy to Netlify
-Befehl:
-bash
-Copy code
-netlify deploy --dir=./app/build --prod
-Umgebungsvariablen:
-NETLIFY_AUTH_TOKEN: Das geheime Token für die Netlify-Authentifizierung aus den GitHub Secrets.
-NETLIFY_SITE_ID: Die Site-ID für die Netlify-Webseite aus den GitHub Secrets.
-Beschreibung: In diesem Schritt wird die App mithilfe des Netlify CLI auf Netlify bereitgestellt. Das Verzeichnis ./app/build enthält die bereitgestellten Dateien, und der --prod-Schalter sorgt dafür, dass die Bereitstellung auf der Produktionsumgebung von Netlify erfolgt.
-7. Verifizierung der Bereitstellung:
-Name: `Verify Deployment`
-Befehl: `echo "Deployment to Netlify complete. You can check the site at your Netlify URL."`
-Beschreibung: Nachdem die Bereitstellung abgeschlossen ist, wird eine Bestätigung ausgegeben, die darauf hinweist, dass das Deployment erfolgreich war. Die URL der Netlify-Site kann überprüft werden.
+### 6. Deployment auf Netlify:
+- **Name**: `Deploy to Netlify`
+- **Befehl**: `netlify deploy --dir=./app/build --prod`
+- **Umgebungsvariablen**:
+`NETLIFY_AUTH_TOKEN`: Das geheime Token für die Netlify-Authentifizierung aus den GitHub Secrets.
+`NETLIFY_SITE_ID`: Die Site-ID für die Netlify-Webseite aus den GitHub Secrets.
+- **Beschreibung**: In diesem Schritt wird die App mithilfe des Netlify CLI auf Netlify bereitgestellt. Das Verzeichnis ./app/build enthält die bereitgestellten Dateien, und der --prod-Schalter sorgt dafür, dass die Bereitstellung auf der Produktionsumgebung von Netlify erfolgt.
+### 7. Verifizierung der Bereitstellung:
+- **Name**:`Verify Deployment`
+- **Befehl**: `echo "Deployment to Netlify complete. You can check the site at your Netlify URL."`
+- **Beschreibung**: Nachdem die Bereitstellung abgeschlossen ist, wird eine Bestätigung ausgegeben, die darauf hinweist, dass das Deployment erfolgreich war. Die URL der Netlify-Site kann überprüft werden.
