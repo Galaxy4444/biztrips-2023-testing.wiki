@@ -28,3 +28,55 @@
 - **Beschreibung**: Nachdem das Docker-Image erfolgreich gebaut und das Login bei Docker Hub durchgeführt wurde, wird das Image `lgleeson123/biztrips-2023-testing` auf Docker Hub hochgeladen. Dadurch wird das Image im Docker Hub für die weitere Nutzung verfügbar.
 
 ## Netlify-deploy Pipeline
+# Deploy to Netlify Pipeline Dokumentation
+
+## Trigger:
+- **Workflow Run**: Diese Pipeline wird ausgelöst, wenn der Workflow `CI` erfolgreich abgeschlossen wurde. Der Workflow-Trigger ist auf `completed` gesetzt, was bedeutet, dass er nur ausgeführt wird, nachdem der CI-Prozess abgeschlossen ist.
+
+## Jobs:
+- **deploy**: Ein Job, der auf einem Ubuntu-Host (`ubuntu-latest`) ausgeführt wird.
+
+## Schritte (Steps):
+
+### 1. Checkout des Repositories:
+- **Name**: `Checkout repository`
+- **Action**: `actions/checkout@v4`
+- **Beschreibung**: Dieser Schritt sorgt dafür, dass der Code aus dem GitHub-Repository auf den Runner heruntergeladen wird, sodass er in den folgenden Schritten verwendet werden kann.
+
+### 2. Set up Docker:
+- **Name**: `Set up Docker`
+- **Action**: `docker/setup-buildx-action@v3`
+- **Beschreibung**: In diesem Schritt wird Docker auf dem Runner eingerichtet, um Docker-Container zu verwenden. Die `buildx`-Funktion wird aktiviert, um erweiterte Build-Optionen zu ermöglichen.
+
+### 3. Pull des Docker-Images:
+- **Name**: `Pull the Docker image`
+- **Befehl**: `docker pull lgleeson123/biztrips-2023-testing:latest`
+- **Beschreibung**: In diesem Schritt wird das Docker-Image `lgleeson123/biztrips-2023-testing` mit dem Tag `latest` von Docker Hub heruntergeladen.
+
+### 4. Extrahieren der App-Dateien aus dem Container:
+- **Name**: `Extract app files from the container`
+- **Befehl**: 
+  ```bash
+  container_id=$(docker create lgleeson123/biztrips-2023-testing:latest)
+  mkdir -p ./app/build
+  docker cp $container_id:/app/build ./app/
+  docker rm $container_id
+Beschreibung: Dieser Schritt erstellt einen Container aus dem heruntergeladenen Docker-Image, extrahiert die Build-Dateien der App aus dem Container und speichert sie im lokalen Verzeichnis ./app/build. Anschließend wird der Container entfernt.
+### 5. Installieren des Netlify CLI:
+- **Name**: `Install Netlify CLI`
+- **Befehl**: `npm install -g netlify-cli`
+- **Beschreibung**: In diesem Schritt wird das Netlify CLI (Command Line Interface) global auf dem Runner installiert, um die Bereitstellung auf Netlify zu ermöglichen.
+6. Deployment auf Netlify:
+Name: Deploy to Netlify
+Befehl:
+bash
+Copy code
+netlify deploy --dir=./app/build --prod
+Umgebungsvariablen:
+NETLIFY_AUTH_TOKEN: Das geheime Token für die Netlify-Authentifizierung aus den GitHub Secrets.
+NETLIFY_SITE_ID: Die Site-ID für die Netlify-Webseite aus den GitHub Secrets.
+Beschreibung: In diesem Schritt wird die App mithilfe des Netlify CLI auf Netlify bereitgestellt. Das Verzeichnis ./app/build enthält die bereitgestellten Dateien, und der --prod-Schalter sorgt dafür, dass die Bereitstellung auf der Produktionsumgebung von Netlify erfolgt.
+7. Verifizierung der Bereitstellung:
+Name: `Verify Deployment`
+Befehl: `echo "Deployment to Netlify complete. You can check the site at your Netlify URL."`
+Beschreibung: Nachdem die Bereitstellung abgeschlossen ist, wird eine Bestätigung ausgegeben, die darauf hinweist, dass das Deployment erfolgreich war. Die URL der Netlify-Site kann überprüft werden.
