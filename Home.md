@@ -91,4 +91,5 @@
 | 4          | Ich als Benutzer kann einen Business Trip aus meiner Wishlist entfernen. | Wenn der "delete Item"-Button gedrückt wird, dann wird der Business Trip aus der Wishlist entfernt.          |
 | 5          | Ich als Benutzer kann alle Business Trips aus meiner Wishlist entfernen. | Wenn der "empty wishlist"-Button gedrückt wird, dann werden alle Business Trips aus der Wishlist entfernt.   |
 | 6          | Ich als Benutzer kann jeden Business Trip nur einmal in die Wishlist packen. | Wenn ein Business Trip bereits auf der Wishlist enthalten ist, dann wird bei erneutem Drücken des "Add to Wishlist"-Buttons eine Fehlermeldung angezeigt. |
+| 7          | Ich als Benutzer kann jeden Business Trip favoritisieren. | Wenn ein trip favorisiert wird, ist das Herz ausgefüllt. |
 
