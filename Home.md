@@ -72,6 +72,54 @@
 - **Befehl**: `echo "Deployment to Netlify complete. You can check the site at your Netlify URL."`
 - **Beschreibung**: Nachdem die Bereitstellung abgeschlossen ist, wird eine Bestätigung ausgegeben, die darauf hinweist, dass das Deployment erfolgreich war. Die URL der Netlify-Site kann überprüft werden.
 
+## GitHub Actions Pipeline: Testing
+
+### Übersicht
+---------
+
+Diese Pipeline wird automatisch bei jedem Push ausgeführt, außer auf dem main-Branch. Sie dient dazu, eine Node.js-Anwendung zu testen. Die Pipeline installiert alle benötigten Abhängigkeiten und führt die definierten Tests aus.
+
+### Trigger
+-------
+
+Die Pipeline wird durch einen push-Event gestartet, wobei der Branch main ausgeschlossen ist. Das bedeutet, dass Änderungen auf anderen Branches automatisch die Pipeline auslösen.
+
+Jobs
+----
+
+### Job: test
+
+Der Job läuft auf einem Ubuntu-Host (ubuntu-latest) und besteht aus den folgenden Schritten:
+
+1.  **Checkout des Repositorys**Der Quellcode des Repositorys wird mit der GitHub Action actions/checkout@v4 überprüft.
+    
+2.  **Node.js einrichten**Node.js in der Version 20 wird mit der Action actions/setup-node@v4 eingerichtet.
+    
+3.  **Abhängigkeiten installieren**Mit dem Befehl npm install werden alle in der Anwendung definierten Abhängigkeiten installiert.
+    
+4.  **Tests ausführen**Mit dem Befehl npm run test werden die Tests der Anwendung ausgeführt.
+    
+
+YAML-Beispiel
+-------------
+
+Hier ist der vollständige Code der Pipeline in YAML:
+
+Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   yamlCopy codeon:    push:      branches-ignore:        - main  name: Testing  jobs:    test:      runs-on: ubuntu-latest      steps:        - uses: actions/checkout@v4        - name: Set up node          uses: actions/setup-node@v4          with:            node-version: "20"        - name: Install dependencies          run: |            npm install        - name: Run tests          run: |            npm run test   `
+
+### Zweck
+-----
+
+Die Pipeline dient dazu, die Qualität des Codes zu sichern, indem sie:
+
+1.  Den aktuellen Code aus dem Repository herunterlädt.
+    
+2.  Die passende Node.js-Umgebung mit Version 20 einrichtet.
+    
+3.  Die Abhängigkeiten der Anwendung installiert.
+    
+4.  Die Tests der Anwendung ausführt.
+
 # Rollen und Verantwortlichkeiten
 @Martin | End-to-End Tests
 @Jack | Unit Tests
