@@ -130,3 +130,37 @@ Die Pipeline dient dazu, die Qualität des Codes zu sichern, indem sie:
 | 6          | Ich als Benutzer kann jeden Business Trip nur einmal in die Wishlist packen. | Wenn ein Business Trip bereits auf der Wishlist enthalten ist, dann wird bei erneutem Drücken des "Add to Wishlist"-Buttons eine Fehlermeldung angezeigt. |
 | 7          | Ich als Benutzer kann jeden Business Trip favoritisieren. | Wenn ein trip favorisiert wird, ist das Herz ausgefüllt. |
 
+## Reflexion über das Lernen von GitHub Actions-Pipelines von Liam Gleeson
+
+In den letzten Wochen habe ich mich intensiv mit GitHub Actions-Pipelines auseinandergesetzt und dabei vieles gelernt. Es war eine spannende und herausfordernde Erfahrung, die mir neue Perspektiven auf die Automatisierung von Entwicklungsprozessen eröffnet hat.
+
+### Der Anfang: Komplex, aber lohnenswert
+
+Am Anfang war es ein wenig überwältigend, die YAML-Syntax zu verstehen und die vielen verschiedenen Möglichkeiten zu entdecken, die GitHub Actions bietet. Aber mit jeder neuen Pipeline, die ich geschrieben oder angepasst habe, wurde es klarer, wie mächtig und flexibel dieses Tool ist. Ich habe gelernt, dass eine klare Struktur und ein gutes Verständnis der Grundlagen entscheidend sind, um effektive Pipelines zu erstellen.
+
+### Das Gelernte im Überblick
+
+1.  **Trigger verstehen:**Ich habe gelernt, wie man Pipelines so konfiguriert, dass sie nur bei bestimmten Ereignissen ausgeführt werden, z. B. bei einem Push auf einen bestimmten Branch. Besonders spannend fand ich, wie man bestimmte Branches wie main von der Ausführung ausschließen kann.
+    
+2.  **Jobs und Schritte:**Ein großer Fortschritt war für mich, zu verstehen, wie man Jobs in einzelne Schritte aufteilt. Dadurch konnte ich besser nachvollziehen, wie GitHub Actions intern arbeitet und wie die verschiedenen Teile zusammenwirken.
+    
+3.  **Abhängigkeiten und Umgebungen:**Es war lehrreich zu sehen, wie man mit Actions wie actions/setup-node spezifische Entwicklungsumgebungen einrichtet. Besonders nützlich fand ich die Möglichkeit, die Node.js-Version explizit anzugeben.
+    
+4.  **Automatisierung und Tests:**Der vielleicht größte Aha-Moment war, wie einfach sich wiederkehrende Aufgaben wie das Installieren von Abhängigkeiten oder das Ausführen von Tests automatisieren lassen. Das hat mir gezeigt, wie viel Zeit durch solche Workflows eingespart werden kann.
+    
+
+### Herausforderungen und Erkenntnisse
+
+Eine der größten Herausforderungen war es, Fehler in der Pipeline zu debuggen. Besonders, wenn die Ausgaben in der GitHub Actions-Oberfläche nicht sofort klar waren, musste ich tief recherchieren und manchmal sogar den Code anpassen, um die Ursache zu finden. Dadurch habe ich aber auch gelernt, wie wichtig Logging und klare Fehlermeldungen sind.
+
+Ich habe auch verstanden, dass eine gute Dokumentation unerlässlich ist. Nur so können Teams Pipelines nachvollziehen, warten und weiterentwickeln. Das Schreiben von Kommentaren und Anleitungen in den YAML-Dateien war dabei ein hilfreicher Schritt.
+
+### Ausblick: Wohin geht die Reise?
+
+Das Erstellen von GitHub Actions-Pipelines hat mein Interesse an CI/CD insgesamt geweckt. Ich möchte mein Wissen in diesem Bereich weiter vertiefen und auch komplexere Workflows ausprobieren, z. B. das Deployment in verschiedene Umgebungen oder das Einbinden von Sicherheits-Checks.
+
+Zusätzlich möchte ich lernen, wie man eigene GitHub Actions erstellt, um noch mehr Kontrolle über die Workflows zu haben und sie besser an spezifische Anforderungen anzupassen.
+
+### Fazit
+
+Das Arbeiten mit GitHub Actions hat mir nicht nur technische Fähigkeiten vermittelt, sondern auch gezeigt, wie wichtig Automatisierung im modernen Entwicklungsprozess ist. Es war eine lohnenswerte Erfahrung, die ich in zukünftigen Projekten sicherlich intensiv nutzen werde. Ich bin stolz auf das, was ich bisher gelernt habe, und freue mich darauf, dieses Wissen weiter auszubauen.
