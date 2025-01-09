@@ -116,20 +116,73 @@ Die Pipeline dient dazu, die Qualität des Codes zu sichern, indem sie:
 
 # Testumgebung
 **Unit Testing:** Jest
+**Integration Testing:** Cypress
 **Component Testing:** Cypress
 **E2E Testing:**Cypress
 
-# Test Cases
-| **TestID** | **User Story**                                                        | **Erwartetes Ergebnis**                                                                                       |
-|------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| 1          | Ich als Benutzer kann alle Business Trips sehen                       | Es werden mir alle 3 Business Trips angezeigt.                                                               |
-| 2          | Ich als Benutzer kann die Liste mit Business Trips nach Monat filtern | Im Februar werden alle 2 Business Trips angezeigt.                                                           |
-| 3          | Ich als Benutzer kann einen Business Trip zu meiner Wishlist hinzufügen. | Wenn auf den "Add to Wishlist"-Button gedrückt wird, wird der Business Trip auf der Wishlist ersichtlich.    |
-| 4          | Ich als Benutzer kann einen Business Trip aus meiner Wishlist entfernen. | Wenn der "delete Item"-Button gedrückt wird, dann wird der Business Trip aus der Wishlist entfernt.          |
-| 5          | Ich als Benutzer kann alle Business Trips aus meiner Wishlist entfernen. | Wenn der "empty wishlist"-Button gedrückt wird, dann werden alle Business Trips aus der Wishlist entfernt.   |
-| 6          | Ich als Benutzer kann jeden Business Trip nur einmal in die Wishlist packen. | Wenn ein Business Trip bereits auf der Wishlist enthalten ist, dann wird bei erneutem Drücken des "Add to Wishlist"-Buttons eine Fehlermeldung angezeigt. |
-| 7          | Ich als Benutzer kann jeden Business Trip favoritisieren. | Wenn ein trip favorisiert wird, ist das Herz ausgefüllt. |
+Diese Teik der Dokumentation bietet einen Überblick über die Teststrategie des Projekts, wobei der Fokus auf der Nutzung von **Cypress** für Integrations-, Komponenten- und End-to-End (E2E)-Tests liegt. Cypress wurde aufgrund seiner Vielseitigkeit und Entwicklerfreundlichkeit als primäres Testwerkzeug ausgewählt.
 
+---
+
+## **Warum Cypress?**
+
+Cypress ist ein ideales Werkzeug für verschiedene Testarten in modernen Webanwendungen. Es wurde aus den folgenden Gründen ausgewählt:
+
+1. **Integrationstests**:
+   - **API-Mocking und -Stubbing**: Mit `cy.intercept` vereinfacht Cypress die Prüfung der Interaktion zwischen der Benutzeroberfläche (UI) und dem Backend.
+   - **Schnelles Feedback**: Gemockte Antworten eliminieren die Abhängigkeit von einem Live-Backend, was schnelle Tests und Iterationen ermöglicht.
+   - **Realistische Simulation**: Mock-Daten erlauben das Testen verschiedener Szenarien und Randfälle, ohne dass das tatsächliche Backend benötigt wird.
+
+2. **Komponententests**:
+   - **Isolierte Tests**: Cypress Component Testing ermöglicht das Testen einzelner Komponenten unabhängig von der gesamten Anwendung.
+   - **Reale Browserumgebung**: Tests laufen in einem echten Browser, was sicherstellt, dass die Komponente mit modernen Webstandards kompatibel ist.
+   - **Einfaches Mocking**: Props und Zustände (State) können leicht simuliert werden, um Komponenten gezielt zu testen.
+
+3. **End-to-End (E2E)-Tests**:
+   - **Benutzerzentrierte Tests**: Cypress bietet Werkzeuge, um reale Benutzerinteraktionen nachzustellen und komplette Workflows zu prüfen.
+   - **Automatisches Warten**: Cypress wartet automatisch auf DOM-Updates und reduziert dadurch Timing-Probleme.
+   - **Fehlersuche und Debugging**: Funktionen wie "Zeitreise" und detaillierte Logs machen das Debugging effizient.
+
+---
+
+## **Testübersicht**
+
+Die Tests sind in drei Kategorien unterteilt: **Integrationstests**, **Komponententests** und **End-to-End-Tests (E2E)**. 
+
+### **Integrationstests**
+
+Integrationstests prüfen die Interaktion zwischen verschiedenen Teilen der Anwendung, z. B. zwischen der Benutzeroberfläche und einer gemockten API.
+
+| **Test-ID** | **Testfall**                               | **Zweck**                                                                                         |
+|-------------|--------------------------------------------|---------------------------------------------------------------------------------------------------|
+| 1           | API-Intercept-Test                        | Überprüft, ob API-Aufrufe mit `cy.intercept` korrekt abgefangen und gemockt werden.              |
+| 2           | API-Inhalte rendern                       | Stellt sicher, dass die Daten der gemockten API auf der Seite angezeigt werden.                  |
+| 3           | Nachricht für leere Wunschliste           | Prüft, ob die Nachricht „Wishlist is empty“ angezeigt wird, wenn keine Elemente vorhanden sind. |
+| 4           | Hinzufügen eines Trips zur Wunschliste    | Bestätigt, dass ein Trip zur Wunschliste hinzugefügt wird und mit den richtigen Details angezeigt wird. |
+
+---
+
+### **Komponententests**
+
+Komponententests prüfen einzelne UI-Komponenten in Isolation und stellen sicher, dass sie wie erwartet funktionieren.
+
+| **Test-ID** | **Testfall**                                | **Zweck**                                                                                     |
+|-------------|---------------------------------------------|-----------------------------------------------------------------------------------------------|
+| 1           | Rendering der Komponente `WishlistItem`    | Überprüft, ob die Komponente mit den richtigen Props korrekt gerendert wird.                 |
+| 2           | Löschen eines Elements                     | Stellt sicher, dass das Löschen eines Elements die entsprechende Callback-Funktion aufruft.  |
+
+---
+
+### **End-to-End (E2E)-Tests**
+
+E2E-Tests prüfen komplette Benutzer-Workflows und stellen sicher, dass alle Teile der Anwendung (UI, Backend, Datenbank) nahtlos zusammenarbeiten.
+
+| **Test-ID** | **Testfall**                                | **Zweck**                                                                                      |
+|-------------|---------------------------------------------|------------------------------------------------------------------------------------------------|
+| 1           | Hinzufügen und Favorisieren eines Trips     | Überprüft, ob ein Trip zur Wunschliste hinzugefügt und erfolgreich favorisiert werden kann.    |
+| 2           | Entfernen eines Trips aus der Wunschliste   | Prüft, ob ein Trip erfolgreich aus der Wunschliste entfernt werden kann.                      |
+
+---
 ## Reflexion über das Lernen von GitHub Actions-Pipelines von Liam Gleeson
 
 In den letzten Wochen habe ich mich intensiv mit GitHub Actions-Pipelines auseinandergesetzt und dabei vieles gelernt. Es war eine spannende und herausfordernde Erfahrung, die mir neue Perspektiven auf die Automatisierung von Entwicklungsprozessen eröffnet hat.
