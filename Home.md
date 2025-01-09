@@ -88,13 +88,13 @@ Jobs
 
 Der Job läuft auf einem Ubuntu-Host (ubuntu-latest) und besteht aus den folgenden Schritten:
 
-1.  **Checkout des Repositorys**Der Quellcode des Repositorys wird mit der GitHub Action actions/checkout@v4 überprüft.
+1.  **Checkout des Repositorys** Der Quellcode des Repositorys wird mit der GitHub Action actions/checkout@v4 überprüft.
     
-2.  **Node.js einrichten**Node.js in der Version 20 wird mit der Action actions/setup-node@v4 eingerichtet.
+2.  **Node.js einrichten** Node.js in der Version 20 wird mit der Action actions/setup-node@v4 eingerichtet.
     
-3.  **Abhängigkeiten installieren**Mit dem Befehl npm install werden alle in der Anwendung definierten Abhängigkeiten installiert.
+3.  **Abhängigkeiten installieren** Mit dem Befehl npm install werden alle in der Anwendung definierten Abhängigkeiten installiert.
     
-4.  **Tests ausführen**Mit dem Befehl npm run test werden die Tests der Anwendung ausgeführt.
+4.  **Tests ausführen** Mit dem Befehl npm run test werden die Tests der Anwendung ausgeführt.
     
 
 ### Zweck
